@@ -19,6 +19,9 @@ export const useAuthStore = defineStore("auth", {
 
       supabase.auth.onAuthStateChange(async (_event, session) => {
         this.userId = session?.user.id ?? "";
+        // trace auth state changes for debugging unexpected navigation
+        // eslint-disable-next-line no-console
+        console.log("auth.onAuthStateChange", _event, this.userId);
         await this.loadProfile();
       });
 

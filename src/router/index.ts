@@ -31,6 +31,10 @@ router.beforeEach(async (to) => {
   const team = useTeamStore();
   await auth.init();
 
+  // debug: log navigation attempts and auth state
+  // eslint-disable-next-line no-console
+  console.log("router.beforeEach -> to:", to.path, "auth.ready:", auth.ready, "userId:", auth.userId);
+
   if (!to.meta.auth) return true;
 
   if (!auth.userId) return "/login";
@@ -38,8 +42,16 @@ router.beforeEach(async (to) => {
   // load teams and enforce onboarding if none
   await team.loadTeams(auth.userId);
 
-  if (!team.hasTeams && to.path !== "/onboarding") return "/onboarding";
-  if (team.hasTeams && to.path === "/onboarding") return "/tasks";
+  if (!team.hasTeams && to.path !== "/onboarding") {
+    // eslint-disable-next-line no-console
+    console.log("redirecting to onboarding: no teams");
+    return "/onboarding";
+  }
+  if (team.hasTeams && to.path === "/onboarding") {
+    // eslint-disable-next-line no-console
+    console.log("redirecting to tasks: has teams and on onboarding");
+    return "/tasks";
+  }
 
   return true;
 });
