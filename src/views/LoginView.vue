@@ -8,7 +8,7 @@
 
       <div class="grid gap-3">
         <AppTextField v-model="email" label="Email" placeholder="name@company.com" />
-        <AppTextField v-model="password" label="Password" type="password" placeholder="••••••••" />
+        <AppTextField v-model="password" label="Password" type="password" placeholder="********" />
 
         <AppTextField v-if="mode==='signup'" v-model="fullName" label="Full name" placeholder="Ism Familiya" />
 
